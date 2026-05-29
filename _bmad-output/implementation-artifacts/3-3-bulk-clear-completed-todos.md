@@ -1,0 +1,241 @@
+# Story 3.3: Bulk Clear Completed Todos
+
+Status: ready-for-dev
+
+## Story
+
+As a user,
+I want to clear all completed todos in one action,
+so that I can clean up my list without deleting items one by one.
+
+## Acceptance Criteria
+
+1. When completed todos exist and "Clear completed" is clicked, all completed todos are removed immediately (optimistic) and `DELETE /todos?completed=true` is sent.
+2. When no completed todos exist, the "Clear completed" button is disabled or hidden.
+3. If the DELETE request fails, completed todos are restored and an error message is shown.
+4. The button is keyboard-accessible with a descriptive accessible label.
+5. Backend `DELETE /todos?completed=true` integration tests cover: bulk delete with completed todos, no-op when none completed; unit test covers button state and optimistic removal.
+
+## Tasks / Subtasks
+
+- [ ] Task 1: Create `src/hooks/useBulkDelete.ts` (AC: #1, #3)
+  - [ ] `useMutation` calling `deleteCompleted()` from `src/api/todos.ts`
+  - [ ] Three-handler optimistic pattern: snapshot → filter completed from cache → rollback on error → invalidate on settled
+
+- [ ] Task 2: Create `src/components/BulkActions/` (AC: #1–#4)
+  - [ ] `BulkActions.tsx` — receives `todos` prop, derives `hasCompleted`, renders disabled/hidden button
+  - [ ] `BulkActions.test.tsx` — hidden when no completed; visible when completed; calls mutate on click; rollback test
+  - [ ] `BulkActions.css`
+  - [ ] `index.ts`
+
+- [ ] Task 3: Wire `BulkActions` into `App.tsx` (AC: #1–#4)
+
+- [ ] Task 4: Add backend tests for bulk delete endpoint (AC: #5)
+  - [ ] Verify `DELETE /todos?completed=true` tests already exist from Story 2.1
+  - [ ] If missing, add: no-op when no completed todos; deletes only completed
+
+## Dev Notes
+
+### `src/hooks/useBulkDelete.ts` (complete)
+
+```typescript
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { deleteCompleted } from '../api/todos'
+import type { Todo } from '../types/todo'
+
+export function useBulkDelete() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: deleteCompleted,
+
+    onMutate: async () => {
+      await queryClient.cancelQueries({ queryKey: ['todos'] })
+      const snapshot = queryClient.getQueryData<Todo[]>(['todos']) ?? []
+
+      queryClient.setQueryData<Todo[]>(['todos'], (old) =>
+        (old ?? []).filter((t) => !t.completed)
+      )
+
+      return { snapshot }
+    },
+
+    onError: (_err, _vars, context) => {
+      if (context?.snapshot) {
+        queryClient.setQueryData(['todos'], context.snapshot)
+      }
+    },
+
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['todos'] })
+    },
+  })
+}
+```
+
+### `src/components/BulkActions/BulkActions.tsx` (complete)
+
+```tsx
+import type { Todo } from '../../types/todo'
+import { useBulkDelete } from '../../hooks/useBulkDelete'
+import { ErrorMessage } from '../common/ErrorMessage'
+import './BulkActions.css'
+
+interface BulkActionsProps {
+  todos: Todo[]
+}
+
+export function BulkActions({ todos }: BulkActionsProps) {
+  const { mutate, isPending, isError } = useBulkDelete()
+  const completedCount = todos.filter((t) => t.completed).length
+
+  if (completedCount === 0) return null
+
+  return (
+    <div className="bulk-actions">
+      <button
+        type="button"
+        onClick={() => mutate()}
+        disabled={isPending}
+        aria-label={`Clear ${completedCount} completed todo${completedCount !== 1 ? 's' : ''}`}
+        className="bulk-clear-btn"
+      >
+        Clear completed ({completedCount})
+      </button>
+      {isError && (
+        <ErrorMessage message="Failed to clear completed todos. Please try again." />
+      )}
+    </div>
+  )
+}
+```
+
+**Returns `null` when no completed todos** — the button disappears entirely rather than being rendered disabled. Both approaches satisfy AC #2; returning `null` keeps the DOM cleaner.
+
+**Dynamic `aria-label`** with count: `"Clear 3 completed todos"` is more informative than just `"Clear completed"` for screen reader users.
+
+### `src/components/BulkActions/BulkActions.test.tsx` (complete)
+
+```tsx
+import { render, screen, fireEvent } from '@testing-library/react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { BulkActions } from './BulkActions'
+import { useBulkDelete } from '../../hooks/useBulkDelete'
+
+jest.mock('../../hooks/useBulkDelete')
+const mockMutate = jest.fn()
+;(useBulkDelete as jest.Mock).mockReturnValue({ mutate: mockMutate, isPending: false, isError: false })
+
+const activeTodo = { id: '1', text: 'Active', completed: false, order: 0, created_at: '' }
+const completedTodo = { id: '2', text: 'Done', completed: true, order: 1, created_at: '' }
+
+function wrapper({ children }: { children: React.ReactNode }) {
+  return <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>
+}
+
+test('renders nothing when no completed todos', () => {
+  const { container } = render(<BulkActions todos={[activeTodo]} />, { wrapper })
+  expect(container.firstChild).toBeNull()
+})
+
+test('renders button when completed todos exist', () => {
+  render(<BulkActions todos={[activeTodo, completedTodo]} />, { wrapper })
+  expect(screen.getByRole('button', { name: /clear 1 completed todo/i })).toBeInTheDocument()
+})
+
+test('calls mutate when button clicked', () => {
+  render(<BulkActions todos={[completedTodo]} />, { wrapper })
+  fireEvent.click(screen.getByRole('button'))
+  expect(mockMutate).toHaveBeenCalled()
+})
+
+test('shows error message on failure', () => {
+  ;(useBulkDelete as jest.Mock).mockReturnValue({ mutate: mockMutate, isPending: false, isError: true })
+  render(<BulkActions todos={[completedTodo]} />, { wrapper })
+  expect(screen.getByRole('alert')).toBeInTheDocument()
+})
+```
+
+### `BulkActions.css`
+
+```css
+.bulk-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.bulk-clear-btn {
+  padding: var(--spacing-xs) var(--spacing-md);
+  background: transparent;
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+  border-radius: var(--radius);
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.bulk-clear-btn:hover { background: #fef2f2; }
+.bulk-clear-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+```
+
+### Updated `App.tsx`
+
+```tsx
+import { AddTodo } from './components/AddTodo'
+import { BulkActions } from './components/BulkActions'
+import { TodoList } from './components/TodoList'
+import { useTodos } from './hooks/useTodos'
+
+function App() {
+  const { todos } = useTodos()
+
+  return (
+    <main className="app">
+      <h1>TodoApp</h1>
+      <AddTodo />
+      <TodoList />
+      <BulkActions todos={todos} />
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
+        {`${todos.filter((t) => !t.completed).length} active todos`}
+      </div>
+    </main>
+  )
+}
+
+export default App
+```
+
+**`useTodos` called in `App`** and passed to `BulkActions` as a prop — avoids calling `useTodos` in two places and creating two separate query subscriptions. `TodoList` also calls `useTodos` internally, but TanStack Query deduplicates queries with the same key — both components share the same cached data.
+
+### Files Created in This Story
+
+| File | Action |
+|------|--------|
+| `frontend/src/hooks/useBulkDelete.ts` | CREATE |
+| `frontend/src/components/BulkActions/BulkActions.tsx` | CREATE |
+| `frontend/src/components/BulkActions/BulkActions.test.tsx` | CREATE |
+| `frontend/src/components/BulkActions/BulkActions.css` | CREATE |
+| `frontend/src/components/BulkActions/index.ts` | CREATE |
+| `frontend/src/App.tsx` | UPDATE — add BulkActions |
+
+### References
+
+- Architecture spec — three-handler optimistic pattern: [Source: _bmad-output/planning-artifacts/architecture.md#Communication Patterns]
+- Epics file — Story 3.3 acceptance criteria: [Source: _bmad-output/planning-artifacts/epics.md#Story 3.3]
+- PRD — FR-3.1 (bulk clear completed): [Source: _bmad-output/planning-artifacts/prds/prd-TodoApp-2026-05-29/prd.md]
+
+## Dev Agent Record
+
+### Agent Model Used
+
+claude-sonnet-4-6
+
+### Debug Log References
+
+### Completion Notes List
+
+### File List
