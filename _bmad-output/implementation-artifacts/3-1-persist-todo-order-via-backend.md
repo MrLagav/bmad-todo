@@ -1,6 +1,10 @@
+---
+baseline_commit: NO_VCS
+---
+
 # Story 3.1: Persist Todo Order via Backend
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -18,20 +22,20 @@ so that the frontend can persist drag-and-drop order changes across sessions.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Verify PATCH endpoint handles `order` field (AC: #1–#3)
-  - [ ] The `TodoUpdate` schema from Story 2.1 already has `order: Optional[int]`
-  - [ ] The `update_todo` service from Story 2.1 already uses `model_dump(exclude_unset=True)` — `order` updates work out of the box
-  - [ ] Confirm with: `curl -X PATCH http://localhost:8000/todos/{id} -H "Content-Type: application/json" -d '{"order": 0}'`
+- [x] Task 1: Verify PATCH endpoint handles `order` field (AC: #1–#3)
+  - [x] `TodoUpdate.order: int | None` already in schema from Story 2.1
+  - [x] `update_todo` service uses `model_dump(exclude_unset=True)` — works out of the box
+  - [x] Confirmed: `PATCH /todos/{id}` with `{"order": 99}` → `200` with `"order": 99`
 
-- [ ] Task 2: Add reorder integration tests to `tests/test_todo_router.py` (AC: #4)
-  - [ ] `test_reorder_todo` — PATCH with order, verify response
-  - [ ] `test_get_todos_respects_order_after_reorder` — swap two orders, GET returns in new order
-  - [ ] `test_reorder_nonexistent_todo` — 404
+- [x] Task 2: Add reorder integration tests to `tests/test_todo_router.py` (AC: #4)
+  - [x] `test_reorder_todo` — PATCH with order, verify response
+  - [x] `test_get_todos_respects_order_after_reorder` — swap two orders, GET returns in new order
+  - [x] `test_reorder_nonexistent_todo` — 404
 
-- [ ] Task 3: Add reorder service tests to `tests/test_todo_service.py` (AC: #4, #5)
-  - [ ] `test_update_todo_order` — verify order field updates correctly
+- [x] Task 3: Add reorder service tests to `tests/test_todo_service.py` (AC: #4, #5)
+  - [x] `test_update_todo_order` — verify order field updates, text unchanged
 
-- [ ] Task 4: `ruff check .` passes (AC: #5)
+- [x] Task 4: `ruff check .` passes (AC: #5)
 
 ## Dev Notes
 
@@ -115,6 +119,21 @@ claude-sonnet-4-6
 
 ### Debug Log References
 
+No issues. The `PATCH /todos/{id}` endpoint already handled `order` updates correctly via Story 2.1's `exclude_unset=True` partial update pattern. This story was purely additive tests.
+
 ### Completion Notes List
 
+- Pre-verified `PATCH` with `{"order": 99}` returns `200` with correct order before writing tests.
+- 4 new tests (23 total backend): `test_reorder_todo`, `test_get_todos_respects_order_after_reorder`, `test_reorder_nonexistent_todo`, `test_update_todo_order`.
+- `test_get_todos_respects_order_after_reorder` explicitly swaps two todo orders then confirms `GET /todos` returns them in the updated sorted order — directly exercises AC #2 and #3.
+- No production code changes required.
+- `ruff check .` passes clean.
+
 ### File List
+
+- `backend/tests/test_todo_router.py` — UPDATE: 3 reorder integration tests
+- `backend/tests/test_todo_service.py` — UPDATE: 1 order service test
+
+## Change Log
+
+- 2026-06-01: Story 3.1 implemented — 4 reorder tests added (23 total pass). No production code changes — PATCH order already worked. Ruff clean.

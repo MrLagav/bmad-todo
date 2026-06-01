@@ -1,0 +1,21 @@
+.bulk-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.bulk-clear-btn {
+  padding: var(--spacing-xs) var(--spacing-md);
+  background: transparent;
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+  border-radius: var(--radius);
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.bulk-clear-btn:hover { background: #fef2f2; }
+.bulk-clear-btn:disabled { opacity: 0.6; cursor: not-allowed; }
