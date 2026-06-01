@@ -1,6 +1,10 @@
+---
+baseline_commit: NO_VCS
+---
+
 # Story 2.1: Todo API — CRUD Endpoints
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -21,57 +25,57 @@ so that the frontend has a complete, tested API to work against.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Create `app/schemas/todo.py` (AC: #1–#8)
-  - [ ] `TodoCreate`: `text: str` (required)
-  - [ ] `TodoUpdate`: `text`, `completed`, `order` — all `Optional`, all `None` by default
-  - [ ] `TodoRead`: full response shape matching `Todo` model fields
+- [x] Task 1: Create `app/schemas/todo.py` (AC: #1–#8)
+  - [x] `TodoCreate`: `text: str` (required)
+  - [x] `TodoUpdate`: `text`, `completed`, `order` — all optional (`X | None`), all `None` by default
+  - [x] `TodoRead`: full response shape matching `Todo` model fields
 
-- [ ] Task 2: Create `app/services/todo_service.py` (AC: #1–#8)
-  - [ ] `get_todos(session)` → `list[Todo]` ordered by `order` asc
-  - [ ] `create_todo(session, data)` → `Todo` with `order = current count` (appended at end)
-  - [ ] `update_todo(session, todo_id, data)` → `Todo`, raises `HTTPException(404)` if not found, applies only set fields
-  - [ ] `delete_todo(session, todo_id)` → `None`, raises `HTTPException(404)` if not found
-  - [ ] `delete_completed(session)` → `int` (count of deleted rows)
+- [x] Task 2: Create `app/services/todo_service.py` (AC: #1–#8)
+  - [x] `get_todos(session)` → `list[Todo]` ordered by `order` asc
+  - [x] `create_todo(session, data)` → `Todo` with `order = current count` (appended at end)
+  - [x] `update_todo(session, todo_id, data)` → `Todo`, raises `HTTPException(404)` if not found, applies only set fields
+  - [x] `delete_todo(session, todo_id)` → `None`, raises `HTTPException(404)` if not found
+  - [x] `delete_completed(session)` → `int` (count of deleted rows)
 
-- [ ] Task 3: Create `app/routers/todo_router.py` (AC: #1–#8)
-  - [ ] `GET /todos` → `list[TodoRead]`, status 200
-  - [ ] `POST /todos` → `TodoRead`, status 201
-  - [ ] `PATCH /todos/{id}` → `TodoRead`, status 200
-  - [ ] `DELETE /todos/{id}` → no body, status 204
-  - [ ] `DELETE /todos` with `?completed=true` query param → no body, status 204
-  - [ ] All routes use `Depends(get_session)` — never instantiate sessions directly
+- [x] Task 3: Create `app/routers/todo_router.py` (AC: #1–#8)
+  - [x] `GET /todos` → `list[TodoRead]`, status 200
+  - [x] `POST /todos` → `TodoRead`, status 201
+  - [x] `PATCH /todos/{id}` → `TodoRead`, status 200
+  - [x] `DELETE /todos/{id}` → no body, status 204
+  - [x] `DELETE /todos` with `?completed=true` query param → no body, status 204
+  - [x] All routes use `Depends(get_session)` — never instantiate sessions directly
 
-- [ ] Task 4: Register router in `app/main.py` (AC: #1–#8)
-  - [ ] Add `app.include_router(todo_router)` after middleware registration
-  - [ ] Add `TESTING` env guard to `run_migrations()` so tests can skip Alembic
+- [x] Task 4: Register router in `app/main.py` (AC: #1–#8)
+  - [x] Add `app.include_router(todo_router)` after middleware registration
+  - [x] Add `TESTING` env guard to `run_migrations()` so tests can skip Alembic
 
-- [ ] Task 5: Create `backend/pyproject.toml` with pytest config (AC: #7)
-  - [ ] Set `asyncio_mode = "auto"` and `testpaths = ["tests"]`
-  - [ ] Add `[tool.ruff]` table pointing to `ruff.toml` (optional — ruff auto-discovers it)
+- [x] Task 5: Create `backend/pyproject.toml` with pytest config (AC: #7)
+  - [x] Set `asyncio_mode = "auto"` and `testpaths = ["tests"]`
+  - [x] Ruff auto-discovers `ruff.toml` (no `[tool.ruff]` table needed)
 
-- [ ] Task 6: Implement `tests/conftest.py` (AC: #7)
-  - [ ] Create async test engine pointing to `TEST_DATABASE_URL` env var
-  - [ ] Session-scoped fixture: create tables via `SQLModel.metadata.create_all`, drop after session
-  - [ ] Function-scoped `db_session` fixture: yield session, rollback after each test
-  - [ ] Function-scoped `client` fixture: `AsyncClient` + override `get_session` dependency
+- [x] Task 6: Implement `tests/conftest.py` (AC: #7)
+  - [x] Create async test engine pointing to `TEST_DATABASE_URL` env var
+  - [x] Per-test schema reset: `drop_all` + `create_all` for isolation (replaces session-scoped create/drop — see Completion Notes for Python 3.14 loop rationale)
+  - [x] Function-scoped `db_session` fixture: context-managed session, closed on teardown (releases table locks)
+  - [x] Function-scoped `client` fixture: `AsyncClient` + override `get_session` dependency
 
-- [ ] Task 7: Write `tests/test_todo_router.py` (AC: #7)
-  - [ ] Happy path: create, list (ordered), update text, update completed, delete single, bulk delete completed
-  - [ ] Error cases: PATCH non-existent id → 404, DELETE non-existent id → 404
-  - [ ] Verify ordering: `GET /todos` returns items sorted by `order` ascending
+- [x] Task 7: Write `tests/test_todo_router.py` (AC: #7)
+  - [x] Happy path: create, list (ordered), update text, update completed, delete single, bulk delete completed
+  - [x] Error cases: PATCH non-existent id → 404, DELETE non-existent id → 404
+  - [x] Verify ordering: `GET /todos` returns items sorted by `order` ascending
 
-- [ ] Task 8: Write `tests/test_todo_service.py` (AC: #7)
-  - [ ] `get_todos` — empty list when no todos; returns all sorted
-  - [ ] `create_todo` — order assigned sequentially
-  - [ ] `update_todo` — partial update (only provided fields change)
-  - [ ] `update_todo` — raises 404 for missing id
-  - [ ] `delete_todo` — raises 404 for missing id
-  - [ ] `delete_completed` — removes only completed, leaves active
+- [x] Task 8: Write `tests/test_todo_service.py` (AC: #7)
+  - [x] `get_todos` — empty list when no todos; returns all sorted
+  - [x] `create_todo` — order assigned sequentially
+  - [x] `update_todo` — partial update (only provided fields change)
+  - [x] `update_todo` — raises 404 for missing id
+  - [x] `delete_todo` — raises 404 for missing id
+  - [x] `delete_completed` — removes only completed, leaves active
 
-- [ ] Task 9: Verify (AC: all)
-  - [ ] `docker compose up` → `curl http://localhost:8000/docs` → all 5 endpoints visible in Swagger UI
-  - [ ] `docker compose --profile test up db-test -d` → run `pytest` → all tests pass
-  - [ ] `ruff check .` inside `backend/` → zero violations
+- [x] Task 9: Verify (AC: all)
+  - [x] `docker compose up` → all 5 endpoints visible in Swagger / `openapi.json`
+  - [x] `docker compose --profile test up db-test -d` → `uv run pytest` → 19 tests pass
+  - [x] `ruff check .` inside `backend/` → zero violations
 
 ## Dev Notes
 
@@ -604,6 +608,33 @@ claude-sonnet-4-6
 
 ### Debug Log References
 
+- **Test hang (PostgreSQL lock deadlock)** — Initial `conftest.py` opened the DB session without a context manager and never closed it, leaving connections `idle in transaction` holding an ACCESS SHARE lock on `todos`. The next test's `drop_all` (`DROP TABLE`, needs ACCESS EXCLUSIVE) blocked forever. Confirmed live via `pg_stat_activity`/`pg_locks`: blocked `DROP TABLE` pid waiting on an idle-in-transaction pid. Fixed by restoring a context-managed session (`async with`) so it closes and releases locks on teardown.
+- **"Future attached to a different loop" teardown errors** — Caused by a loop-scope mismatch: `asyncio_default_fixture_loop_scope = "session"` while tests ran on function-scoped loops (Python 3.14 + pytest-asyncio 0.24). Fixed by setting it to `"function"` so fixture setup/teardown share the test's loop.
+- **Pydantic "Field requires a type annotation" on import** — Python 3.14's PEP 649 lazy annotations broke SQLModel class construction. Fixed with `from __future__ import annotations` in `models/todo.py` and `schemas/todo.py`.
+- **Lifespan hang under tests** — `run_in_executor` in the lifespan could stall in the test event loop. Guarded the migration call with `if os.environ.get("TESTING") != "1"` and switched `get_event_loop()` → `get_running_loop()`.
+
 ### Completion Notes List
 
+- All 5 CRUD endpoints implemented across the strict router → service → model boundary; router does HTTP only, all DB logic in `todo_service.py`.
+- `DELETE /todos` (bulk) is registered before `DELETE /todos/{todo_id}` so the literal path wins over the UUID path param.
+- 19 tests pass (9 router integration + 7 service unit + 3 carried-over health/CORS). `ruff check .` is clean. All 5 endpoints + `/health` visible in `openapi.json`.
+- **Deviation from spec — test isolation:** spec suggested a session-scoped create/drop + per-test transaction rollback. On Python 3.14 + pytest-asyncio 0.24 that triggered cross-event-loop errors, so each test now uses a function-scoped `NullPool` engine with per-test `drop_all`/`create_all`. Same isolation guarantee, deterministic, no cross-loop reuse.
+- **Deviation from spec — types & ruff:** schema fields use modern `X | None` (ruff `UP007`) instead of `Optional[X]`; added `B008` to ruff ignores for FastAPI's `Depends()` default-arg pattern.
+- Dependencies managed via `uv` (`uv run pytest`); added a minimal `[project]` table to `pyproject.toml` for uv compatibility.
+
 ### File List
+
+- `backend/app/schemas/todo.py` — CREATE: TodoCreate, TodoUpdate, TodoRead
+- `backend/app/services/todo_service.py` — CREATE: get/create/update/delete/delete_completed
+- `backend/app/routers/todo_router.py` — CREATE: all 5 endpoints
+- `backend/app/main.py` — UPDATE: TESTING guard, `get_running_loop`, router registration
+- `backend/app/models/todo.py` — UPDATE: `from __future__ import annotations` (Py 3.14 fix)
+- `backend/pyproject.toml` — CREATE: pytest config + minimal `[project]` table for uv
+- `backend/ruff.toml` — UPDATE: ignore `B008` (FastAPI Depends pattern)
+- `backend/tests/conftest.py` — REPLACE stub: async engine, db_session + client fixtures
+- `backend/tests/test_todo_router.py` — CREATE: 9 integration tests
+- `backend/tests/test_todo_service.py` — CREATE: 7 unit tests
+
+## Change Log
+
+- 2026-06-01: Story 2.1 implemented — 5 todo CRUD endpoints (router/service/schemas), 16 new tests (19 total pass), ruff clean. Resolved Python 3.14 / pytest-asyncio test hang (DB lock deadlock from unclosed sessions + loop-scope mismatch).

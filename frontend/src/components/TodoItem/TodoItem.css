@@ -1,0 +1,51 @@
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  margin-bottom: var(--spacing-xs);
+  min-height: 44px; /* WCAG touch target */
+}
+
+.todo-item--completed .todo-text {
+  text-decoration: line-through;
+  color: var(--color-completed-text);
+}
+
+.todo-text { flex: 1; cursor: default; }
+
+.todo-checkbox { width: 20px; height: 20px; cursor: pointer; accent-color: var(--color-primary); }
+
+.todo-edit-input {
+  flex: 1;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 1rem;
+}
+
+.todo-edit-btn, .todo-delete-btn {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  min-height: 36px;
+  min-width: 44px;
+}
+
+.todo-edit-btn { background: transparent; color: var(--color-primary); }
+.todo-delete-btn { background: transparent; color: var(--color-danger); }
+.todo-edit-btn:hover { background: #eff6ff; }
+.todo-delete-btn:hover { background: #fef2f2; }
+
+.drag-handle {
+  cursor: grab; background: none; border: none;
+  color: var(--color-text-muted); padding: var(--spacing-xs);
+  touch-action: none; /* required for dnd-kit pointer sensor */
+  min-width: 24px;
+}
+.drag-handle:active { cursor: grabbing; }
+.todo-item--dragging { box-shadow: 0 4px 12px rgba(0,0,0,0.15); }

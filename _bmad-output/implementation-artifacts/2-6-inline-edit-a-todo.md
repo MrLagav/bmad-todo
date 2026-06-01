@@ -1,6 +1,10 @@
+---
+baseline_commit: NO_VCS
+---
+
 # Story 2.6: Inline Edit a Todo
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -18,22 +22,23 @@ so that I can correct or update tasks without deleting and recreating them.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Add edit mode state to `TodoItem.tsx` (AC: #1–#5)
-  - [ ] `isEditing` local `useState` — this is UI-only state, NOT server state
-  - [ ] On edit activate: set `isEditing = true`, `useEffect` to `inputRef.current?.focus()`
-  - [ ] On Enter / blur: call `updateTodo.mutate`, set `isEditing = false`
-  - [ ] On Escape: restore original text, set `isEditing = false`, return focus to item
+- [x] Task 1: Add edit mode state to `TodoItem.tsx` (AC: #1–#5)
+  - [x] `isEditing` local `useState` — this is UI-only state, NOT server state
+  - [x] On edit activate: set `isEditing = true`, `useEffect` to `editInputRef.current?.focus()`
+  - [x] On Enter / blur: call `updateTodo.mutate`, set `isEditing = false`, focus returns to `<li>`
+  - [x] On Escape: set `isEditing = false`, original text unchanged (uncontrolled input), focus returns to `<li>`
 
-- [ ] Task 2: Update `TodoItem.test.tsx` with edit tests (AC: #5)
-  - [ ] Open edit: double-click → input appears with current text
-  - [ ] Save on Enter → `updateTodo.mutate` called with new text
-  - [ ] Cancel on Escape → original text restored, input gone
-  - [ ] Empty text guard → mutate not called, original text restored
+- [x] Task 2: Update `TodoItem.test.tsx` with edit tests (AC: #5)
+  - [x] Open edit: double-click → input appears with current text pre-filled
+  - [x] Save on Enter → `updateTodo.mutate` called with new text
+  - [x] Cancel on Escape → original text restored, input gone
+  - [x] Empty text guard → mutate not called, original text restored
 
-- [ ] Task 3: Verify accessibility (AC: #5)
-  - [ ] Edit input has `aria-label="Edit todo"`
-  - [ ] When edit mode opens, screen reader hears the input label (no extra `aria-live` needed — focus move is sufficient)
-  - [ ] Tab order is preserved: edit mode doesn't break keyboard navigation
+- [x] Task 3: Verify accessibility (AC: #5)
+  - [x] Edit input has `aria-label="Edit todo"` — confirmed in a11y tree as `textbox "Edit todo"`
+  - [x] Focus moves to edit input on open (screen reader announces it) — confirmed `focused` state in snapshot
+  - [x] `tabIndex={-1}` on `<li>` allows programmatic focus return without polluting tab order
+  - [x] All ARIA labels on checkbox/Edit/Delete buttons update dynamically with new text after save
 
 ## Dev Notes
 
@@ -235,6 +240,21 @@ claude-sonnet-4-6
 
 ### Debug Log References
 
+No issues. Tests for Story 2.5's existing `TodoItem.test.tsx` already used factory mocks for `useUpdateTodo`/`useDeleteTodo`, so no new import chain issues for the edit mode additions.
+
 ### Completion Notes List
 
+- `TodoItem` updated with `isEditing` local state (UI-only, intentionally not in TanStack Query per spec). `useEffect` auto-focuses edit input on mount. `defaultValue` (uncontrolled) used for edit input — only final value read on save.
+- `saveEdit`: guards against empty text and unchanged text (skips mutation in both cases); returns focus to `<li tabIndex={-1}>` after save or cancel.
+- Edit/Delete buttons hidden while `isEditing` — only the edit input and checkbox shown.
+- **4 new tests** (21 total, 6 suites): double-click→input, Enter saves, Escape cancels, empty guard.
+- **Browser-verified via Chrome DevTools**: double-click → `textbox "Edit todo"` focused with pre-filled text; Enter → `PATCH 200` + refetch; Escape → text restored, focus back on `<li>`; all ARIA labels update dynamically. Zero console errors.
+
 ### File List
+
+- `frontend/src/components/TodoItem/TodoItem.tsx` — REPLACE: add `isEditing` state, edit input, `useEffect` focus, save/cancel handlers, Edit button
+- `frontend/src/components/TodoItem/TodoItem.test.tsx` — UPDATE: add 4 edit mode tests, import `userEvent`
+
+## Change Log
+
+- 2026-06-01: Story 2.6 implemented — inline edit mode for TodoItem (`isEditing` state, Enter/Escape/blur, empty guard, ARIA). 21 tests pass; build + lint clean. Browser-verified: double-click edit, Enter save, Escape cancel all working correctly.

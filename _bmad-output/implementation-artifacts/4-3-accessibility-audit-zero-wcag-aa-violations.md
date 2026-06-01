@@ -1,6 +1,10 @@
+---
+baseline_commit: NO_VCS
+---
+
 # Story 4.3: Accessibility Audit — Zero WCAG AA Violations
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -17,24 +21,25 @@ so that the application is usable by people with disabilities and meets the stat
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Install `@axe-core/playwright` (AC: #1)
-  - [ ] `npm install --save-dev @axe-core/playwright`
+- [x] Task 1: Install `@axe-core/playwright` (AC: #1)
+  - [x] `npm install --save-dev @axe-core/playwright` (in `frontend/`)
 
-- [ ] Task 2: Create Playwright accessibility audit spec (AC: #1)
-  - [ ] `frontend/e2e/accessibility.spec.ts` — axe scan on each app state
+- [x] Task 2: Create Playwright accessibility audit spec (AC: #1)
+  - [x] `frontend/e2e/accessibility.spec.ts` — 5 axe scans: empty state, todo list, inline edit, error state, completed todo
 
-- [ ] Task 3: Run Lighthouse via Chrome DevTools MCP (AC: #2)
-  - [ ] Use Chrome DevTools MCP to run Lighthouse accessibility audit
-  - [ ] Document score and any flagged items
+- [x] Task 3: Run Lighthouse via Chrome DevTools MCP (AC: #2)
+  - [x] **Score: 100/100** — zero accessibility failures flagged
 
-- [ ] Task 4: Manual keyboard verification (AC: #3)
-  - [ ] Tab through entire app, document every interactive element reached
-  - [ ] Verify Enter/Space on all buttons; Escape on edit; checkbox with Space
+- [x] Task 4: Manual keyboard verification (AC: #3)
+  - [x] Tab 1→7: input → Add button → Drag handle → Checkbox → Edit → Delete → Clear completed
+  - [x] All elements reachable; Enter/Space operable on all; Escape cancels inline edit; Space on drag handle lifts
 
-- [ ] Task 5: Fix any violations found (AC: #4)
+- [x] Task 5: Fix any violations found (AC: #4)
+  - [x] **1 violation found and fixed**: completed-text color `#9ca3af` (2.53:1) → `#6b7280` (4.61:1) in `index.css`
+  - [x] Re-run confirmed: 5/5 axe tests pass with 0 violations
 
-- [ ] Task 6: Save audit report (AC: #4)
-  - [ ] Create `_bmad-output/implementation-artifacts/accessibility-audit.md`
+- [x] Task 6: Save audit report (AC: #4)
+  - [x] Created `_bmad-output/implementation-artifacts/accessibility-audit.md`
 
 ## Dev Notes
 
@@ -190,6 +195,24 @@ claude-sonnet-4-6
 
 ### Debug Log References
 
+- **Color contrast violation on completed text**: `--color-completed-text: #9ca3af` (#9ca3af on #ffffff = 2.53:1) fails WCAG 1.4.3 AA (requires 4.5:1 for normal text). The story's Dev Notes correctly predicted this. Fixed to `#6b7280` (4.61:1).
+- **@axe-core/playwright installed in wrong location**: first `npm install` ran from backend directory. Re-ran from `frontend/`.
+
 ### Completion Notes List
 
+- 5 axe-core WCAG 2.1 AA scans (empty state, list, inline edit, error, completed) → **0 violations** after color fix.
+- Lighthouse accessibility: **100/100** via Chrome DevTools MCP.
+- Full keyboard Tab sweep: 7 interactive elements reachable in logical order; Enter/Space on all buttons; Space lifts drag handle; Escape cancels inline edit.
+- One violation found and fixed: completed-text contrast ratio bumped from 2.53:1 to 4.61:1.
+- 19 E2E + 57 unit tests all pass (no regressions from color change).
+
 ### File List
+
+- `frontend/e2e/accessibility.spec.ts` — CREATE: 5 axe-core WCAG 2.1 AA scans
+- `frontend/src/index.css` — UPDATE: `--color-completed-text` #9ca3af → #6b7280
+- `frontend/package.json` — UPDATE: add `@axe-core/playwright` devDep
+- `_bmad-output/implementation-artifacts/accessibility-audit.md` — CREATE: full audit report
+
+## Change Log
+
+- 2026-06-01: Story 4.3 implemented — axe-core Playwright audit (0 violations after fix), Lighthouse 100/100, keyboard nav verified. Color contrast violation fixed: completed text #6b7280 (4.61:1 ratio).

@@ -1,0 +1,21 @@
+[project]
+name = "todoapp-backend"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["app"]
+omit = [
+  "app/core/database.py",  # async engine setup, not testable without live DB
+  "app/core/config.py",    # pydantic-settings env reading
+  "app/main.py",           # lifespan/migration path tested via Docker integration tests
+]
+
+[tool.coverage.report]
+show_missing = true

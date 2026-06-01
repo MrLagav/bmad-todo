@@ -1,6 +1,6 @@
 [lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM"]
-ignore = ["E501"]  # line length handled by formatter
+ignore = ["E501", "B008"]  # E501: line length handled by formatter; B008: FastAPI Depends() pattern
 
 [format]
 quote-style = "double"

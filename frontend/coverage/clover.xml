@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1780312992647" clover="3.2.0">
+  <project timestamp="1780312992647" name="All files">
+    <metrics statements="179" coveredstatements="177" conditionals="148" coveredconditionals="121" methods="60" coveredmethods="60" elements="387" coveredelements="358" complexity="0" loc="179" ncloc="179" packages="8" files="13" classes="13"/>
+    <package name="components.AddTodo">
+      <metrics statements="17" coveredstatements="15" conditionals="20" coveredconditionals="12" methods="4" coveredmethods="4"/>
+      <file name="AddTodo.tsx" path="/Users/braveen/code/bmad_todoapp/frontend/src/components/AddTodo/AddTodo.tsx">
+        <metrics statements="17" coveredstatements="15" conditionals="20" coveredconditionals="12" methods="4" coveredmethods="4"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="2" count="1" type="stmt"/>
+        <line num="3" count="1" type="stmt"/>
+        <line num="4" count="1" type="stmt"/>
+        <line num="6" count="1" type="stmt"/>
+        <line num="7" count="6" type="stmt"/>
+        <line num="8" count="6" type="stmt"/>
+        <line num="10" count="6" type="stmt"/>
+        <line num="11" count="2" type="cond" truecount="6" falsecount="2"/>
+        <line num="12" count="2" type="cond" truecount="1" falsecount="1"/>
+        <line num="13" count="0" type="cond" truecount="0" falsecount="4"/>
+        <line num="14" count="0" type="stmt"/>
+        <line num="16" count="2" type="stmt"/>
+        <line num="20" count="1" type="cond" truecount="1" falsecount="1"/>
+        <line num="26" count="6" type="stmt"/>
+        <line num="27" count="18" type="cond" truecount="2" falsecount="0"/>
+        <line num="30" count="6" type="stmt"/>
+      </file>
+    </package>
+    <package name="components.BulkActions">
+      <metrics statements="9" coveredstatements="9" conditionals="6" coveredconditionals="5" methods="3" coveredmethods="3"/>
+      <file name="BulkActions.tsx" path="/Users/braveen/code/bmad_todoapp/frontend/src/components/BulkActions/BulkActions.tsx">
+        <metrics statements="9" coveredstatements="9" conditionals="6" coveredconditionals="5" methods="3" coveredmethods="3"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="3" count="1" type="stmt"/>
+        <line num="4" count="1" type="stmt"/>
+        <line num="10" count="1" type="stmt"/>
+        <line num="11" count="4" type="stmt"/>
+        <line num="12" count="5" type="stmt"/>
+        <line num="14" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="16" count="3" type="stmt"/>
+        <line num="20" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="components.TodoItem">
+      <metrics statements="37" coveredstatements="37" conditionals="42" coveredconditionals="35" methods="9" coveredmethods="9"/>
+      <file name="TodoItem.tsx" path="/Users/braveen/code/bmad_todoapp/frontend/src/components/TodoItem/TodoItem.tsx">
+        <metrics statements="37" coveredstatements="37" conditionals="42" coveredconditionals="35" methods="9" coveredmethods="9"/>
+        <line num="1" count="2" type="stmt"/>
+        <line num="2" count="2" type="stmt"/>
+        <line num="3" count="2" type="stmt"/>
+        <line num="4" count="2" type="stmt"/>
+        <line num="5" count="2" type="stmt"/>
+        <line num="7" count="2" type="stmt"/>
+        <line num="13" count="2" type="stmt"/>
+        <line num="14" count="25" type="stmt"/>
+        <line num="15" count="25" type="stmt"/>
+        <line num="16" count="25" type="stmt"/>
+        <line num="17" count="25" type="stmt"/>
+        <line num="18" count="25" type="stmt"/>
+        <line num="27" count="25" type="stmt"/>
+        <line num="29" count="25" type="stmt"/>
+        <line num="35" count="25" type="stmt"/>
+        <line num="36" count="25" type="cond" truecount="2" falsecount="0"/>
+        <line num="37" count="5" type="cond" truecount="3" falsecount="1"/>
+        <line num="41" count="25" type="stmt"/>
+        <line num="43" count="25" type="stmt"/>
+        <line num="44" count="5" type="cond" truecount="6" falsecount="2"/>
+        <line num="45" count="5" type="cond" truecount="4" falsecount="0"/>
+        <line num="46" count="2" type="stmt"/>
+        <line num="48" count="5" type="stmt"/>
+        <line num="49" count="5" type="cond" truecount="3" falsecount="1"/>
+        <line num="52" count="25" type="stmt"/>
+        <line num="53" count="1" type="stmt"/>
+        <line num="54" count="1" type="cond" truecount="3" falsecount="1"/>
+        <line num="57" count="25" type="stmt"/>
+        <line num="58" count="15" type="cond" truecount="2" falsecount="0"/>
+        <line num="59" count="15" type="cond" truecount="2" falsecount="0"/>
+        <line num="62" count="25" type="stmt"/>
+        <line num="63" count="2" type="stmt"/>
+        <line num="66" count="25" type="stmt"/>
+        <line num="67" count="1" type="stmt"/>
+        <line num="70" count="25" type="stmt"/>
+        <line num="73" count="50" type="stmt"/>
+        <line num="74" count="50" type="stmt"/>
+      </file>
+    </package>
+    <package name="components.TodoList">
+      <metrics statements="19" coveredstatements="19" conditionals="6" coveredconditionals="6" methods="3" coveredmethods="3"/>
+      <file name="TodoList.tsx" path="/Users/braveen/code/bmad_todoapp/frontend/src/components/TodoList/TodoList.tsx">
+        <metrics statements="19" coveredstatements="19" conditionals="6" coveredconditionals="6" methods="3" coveredmethods="3"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="9" count="1" type="stmt"/>
+        <line num="14" count="1" type="stmt"/>
+        <line num="15" count="1" type="stmt"/>
+        <line num="16" count="1" type="stmt"/>
+        <line num="17" count="1" type="stmt"/>
+        <line num="18" count="1" type="stmt"/>
+        <line num="19" count="1" type="stmt"/>
+        <line num="20" count="1" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="23" count="9" type="stmt"/>
+        <line num="24" count="9" type="stmt"/>
+        <line num="26" count="9" type="stmt"/>
+        <line num="33" count="9" type="cond" truecount="2" falsecount="0"/>
+        <line num="34" count="7" type="cond" truecount="2" falsecount="0"/>
+        <line num="35" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="37" count="3" type="stmt"/>
+        <line num="44" count="5" type="stmt"/>
+        <line num="49" count="5" type="stmt"/>
+      </file>
+    </package>
+    <package name="components.common.EmptyState">
+      <metrics statements="3" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+      <file name="EmptyState.tsx" path="/Users/braveen/code/bmad_todoapp/frontend/src/components/common/EmptyState/EmptyState.tsx">
+        <metrics statements="3" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="1" count="2" type="stmt"/>
+        <line num="3" count="2" type="stmt"/>
+        <line num="4" count="4" type="stmt"/>
+      </file>
+    </package>
+    <package name="components.common.ErrorMessage">
+      <metrics statements="3" coveredstatements="3" conditionals="4" coveredconditionals="4" methods="1" coveredmethods="1"/>
+      <file name="ErrorMessage.tsx" path="/Users/braveen/code/bmad_todoapp/frontend/src/components/common/ErrorMessage/ErrorMessage.tsx">
+        <metrics statements="3" coveredstatements="3" conditionals="4" coveredconditionals="4" methods="1" coveredmethods="1"/>
+        <line num="1" count="4" type="stmt"/>
+        <line num="7" count="4" type="stmt"/>
+        <line num="8" count="7" type="stmt"/>
+      </file>
+    </package>
+    <package name="components.common.LoadingSpinner">
+      <metrics statements="3" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+      <file name="LoadingSpinner.tsx" path="/Users/braveen/code/bmad_todoapp/frontend/src/components/common/LoadingSpinner/LoadingSpinner.tsx">
+        <metrics statements="3" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="1" count="2" type="stmt"/>
+        <line num="3" count="2" type="stmt"/>
+        <line num="4" count="4" type="stmt"/>
+      </file>
+    </package>
+    <package name="hooks">
+      <metrics statements="88" coveredstatements="88" conditionals="70" coveredconditionals="59" methods="38" coveredmethods="38"/>
+      <file name="useBulkDelete.ts" path="/Users/braveen/code/bmad_todoapp/frontend/src/hooks/useBulkDelete.ts">
+        <metrics statements="14" coveredstatements="14" conditionals="14" coveredconditionals="12" methods="7" coveredmethods="7"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="2" count="1" type="stmt"/>
+        <line num="5" count="1" type="stmt"/>
+        <line num="6" count="6" type="stmt"/>
+        <line num="8" count="6" type="stmt"/>
+        <line num="11" count="3" type="stmt"/>
+        <line num="12" count="3" type="stmt"/>
+        <line num="13" count="3" type="cond" truecount="4" falsecount="0"/>
+        <line num="15" count="3" type="stmt"/>
+        <line num="16" count="3" type="cond" truecount="4" falsecount="0"/>
+        <line num="19" count="3" type="stmt"/>
+        <line num="23" count="1" type="cond" truecount="4" falsecount="2"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="29" count="3" type="stmt"/>
+      </file>
+      <file name="useCreateTodo.ts" path="/Users/braveen/code/bmad_todoapp/frontend/src/hooks/useCreateTodo.ts">
+        <metrics statements="15" coveredstatements="15" conditionals="10" coveredconditionals="8" methods="6" coveredmethods="6"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="2" count="1" type="stmt"/>
+        <line num="5" count="1" type="stmt"/>
+        <line num="6" count="6" type="stmt"/>
+        <line num="8" count="6" type="stmt"/>
+        <line num="9" count="3" type="stmt"/>
+        <line num="11" count="3" type="stmt"/>
+        <line num="12" count="3" type="stmt"/>
+        <line num="13" count="3" type="cond" truecount="4" falsecount="0"/>
+        <line num="15" count="3" type="stmt"/>
+        <line num="23" count="3" type="stmt"/>
+        <line num="24" count="3" type="stmt"/>
+        <line num="28" count="1" type="cond" truecount="4" falsecount="2"/>
+        <line num="29" count="1" type="stmt"/>
+        <line num="34" count="3" type="stmt"/>
+      </file>
+      <file name="useDeleteTodo.ts" path="/Users/braveen/code/bmad_todoapp/frontend/src/hooks/useDeleteTodo.ts">
+        <metrics statements="15" coveredstatements="15" conditionals="14" coveredconditionals="12" methods="8" coveredmethods="8"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="2" count="1" type="stmt"/>
+        <line num="5" count="1" type="stmt"/>
+        <line num="6" count="6" type="stmt"/>
+        <line num="8" count="6" type="stmt"/>
+        <line num="9" count="3" type="stmt"/>
+        <line num="11" count="3" type="stmt"/>
+        <line num="12" count="3" type="stmt"/>
+        <line num="13" count="3" type="cond" truecount="4" falsecount="0"/>
+        <line num="15" count="3" type="stmt"/>
+        <line num="16" count="3" type="cond" truecount="4" falsecount="0"/>
+        <line num="19" count="3" type="stmt"/>
+        <line num="23" count="1" type="cond" truecount="4" falsecount="2"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="29" count="3" type="stmt"/>
+      </file>
+      <file name="useDragReorder.ts" path="/Users/braveen/code/bmad_todoapp/frontend/src/hooks/useDragReorder.ts">
+        <metrics statements="24" coveredstatements="24" conditionals="12" coveredconditionals="10" methods="8" coveredmethods="8"/>
+        <line num="2" count="1" type="stmt"/>
+        <line num="3" count="1" type="stmt"/>
+        <line num="4" count="1" type="stmt"/>
+        <line num="7" count="1" type="stmt"/>
+        <line num="8" count="4" type="stmt"/>
+        <line num="10" count="4" type="stmt"/>
+        <line num="11" count="4" type="stmt"/>
+        <line num="12" count="4" type="cond" truecount="4" falsecount="0"/>
+        <line num="14" count="2" type="cond" truecount="3" falsecount="1"/>
+        <line num="15" count="2" type="stmt"/>
+        <line num="16" count="4" type="stmt"/>
+        <line num="18" count="2" type="cond" truecount="3" falsecount="1"/>
+        <line num="20" count="2" type="stmt"/>
+        <line num="23" count="2" type="stmt"/>
+        <line num="24" count="2" type="stmt"/>
+        <line num="29" count="2" type="stmt"/>
+        <line num="30" count="4" type="stmt"/>
+        <line num="31" count="4" type="stmt"/>
+        <line num="32" count="4" type="stmt"/>
+        <line num="34" count="2" type="stmt"/>
+        <line num="35" count="2" type="stmt"/>
+        <line num="37" count="1" type="stmt"/>
+        <line num="39" count="2" type="stmt"/>
+        <line num="43" count="4" type="stmt"/>
+      </file>
+      <file name="useTodos.ts" path="/Users/braveen/code/bmad_todoapp/frontend/src/hooks/useTodos.ts">
+        <metrics statements="5" coveredstatements="5" conditionals="4" coveredconditionals="4" methods="1" coveredmethods="1"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="2" count="1" type="stmt"/>
+        <line num="5" count="1" type="stmt"/>
+        <line num="6" count="6" type="stmt"/>
+        <line num="11" count="6" type="stmt"/>
+      </file>
+      <file name="useUpdateTodo.ts" path="/Users/braveen/code/bmad_todoapp/frontend/src/hooks/useUpdateTodo.ts">
+        <metrics statements="15" coveredstatements="15" conditionals="16" coveredconditionals="13" methods="8" coveredmethods="8"/>
+        <line num="1" count="1" type="stmt"/>
+        <line num="2" count="1" type="stmt"/>
+        <line num="5" count="1" type="stmt"/>
+        <line num="6" count="6" type="stmt"/>
+        <line num="8" count="6" type="stmt"/>
+        <line num="10" count="3" type="stmt"/>
+        <line num="12" count="3" type="stmt"/>
+        <line num="13" count="3" type="stmt"/>
+        <line num="14" count="3" type="cond" truecount="4" falsecount="0"/>
+        <line num="16" count="3" type="stmt"/>
+        <line num="17" count="3" type="cond" truecount="5" falsecount="1"/>
+        <line num="20" count="3" type="stmt"/>
+        <line num="24" count="1" type="cond" truecount="4" falsecount="2"/>
+        <line num="25" count="1" type="stmt"/>
+        <line num="30" count="3" type="stmt"/>
+      </file>
+    </package>
+  </project>
+</coverage>

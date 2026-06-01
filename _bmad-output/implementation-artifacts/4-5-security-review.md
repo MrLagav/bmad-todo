@@ -1,6 +1,10 @@
+---
+baseline_commit: NO_VCS
+---
+
 # Story 4.5: Security Review
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -17,21 +21,21 @@ so that common vulnerabilities are identified and remediated before the project 
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Backend security review (AC: #1)
-  - [ ] SQL injection: verify SQLModel uses parameterized queries (it does — document this)
-  - [ ] Input validation: verify all endpoints have Pydantic schema validation
-  - [ ] Error leakage: verify no stack traces in API error responses
-  - [ ] CORS: verify only `http://localhost:5173` in `allow_origins`
+- [x] Task 1: Backend security review (AC: #1)
+  - [x] SQL injection: SQLModel/SQLAlchemy parameterized queries — no raw SQL found ✅
+  - [x] Input validation: Pydantic enforced on all POST/PATCH bodies; `request.body()` zero results ✅
+  - [x] Error leakage: 404 returns `{"detail":"Todo not found"}`, 422 returns Pydantic message — no stack traces ✅
+  - [x] CORS: `allow_origins=["http://localhost:5173"]` only; attacker.com blocked ✅
 
-- [ ] Task 2: Frontend security review (AC: #2)
-  - [ ] XSS: `grep -r "dangerouslySetInnerHTML" frontend/src/` → must be zero results
-  - [ ] Env var exposure: `grep -r "VITE_" frontend/src/` → only `VITE_API_URL`, no secrets
-  - [ ] Dependencies: `npm audit` in `frontend/` → no high/critical issues
-  - [ ] Dependencies: `pip-audit` or `safety check` in `backend/` → no known vulnerabilities
+- [x] Task 2: Frontend security review (AC: #2)
+  - [x] XSS: `dangerouslySetInnerHTML` zero results; `innerHTML` zero results ✅
+  - [x] Env var exposure: only `VITE_API_URL` (non-sensitive localhost URL) ✅
+  - [x] npm audit: **0 vulnerabilities** (High: 0, Critical: 0) ✅
+  - [x] pip-audit: **4 vulnerabilities found → all remediated** (fastapi 0.136.3 + pytest 9.0.3 + pytest-asyncio 1.4.0); re-audit clean ✅
 
-- [ ] Task 3: Document findings (AC: #3, #4)
-  - [ ] Create `_bmad-output/implementation-artifacts/security-review.md`
-  - [ ] Fix any high/critical findings before marking done
+- [x] Task 3: Document findings (AC: #3, #4)
+  - [x] Created `_bmad-output/implementation-artifacts/security-review.md`
+  - [x] 4 dependency CVEs found and fixed; 24 backend tests still pass
 
 ## Dev Notes
 
@@ -179,6 +183,23 @@ claude-sonnet-4-6
 
 ### Debug Log References
 
+- **pytest CVE conflict**: `pytest==9.0.3` incompatible with `pytest-asyncio==0.24.0` (requires pytest <9) and `pytest-asyncio==1.0.0` (requires pytest <9). Resolved by upgrading to `pytest-asyncio==1.4.0` which supports pytest 9.
+- **pip-audit fresh-env failure**: `pip-audit -r requirements.txt` creates a fresh env and hit resolution conflicts during remediation. Used `pip-audit` (no args, audits installed packages) instead — confirmed clean after upgrades.
+- **starlette deprecation warning**: fastapi 0.136.3 + starlette 1.2.1 warns that using `httpx` with `starlette.testclient` is deprecated (suggests `httpx2`). Non-breaking — all 24 tests pass. Documented but not remediated as httpx2 is not yet the standard.
+
 ### Completion Notes List
 
+- All 4 application-logic security categories clean: no SQL injection, no XSS, no error leakage, CORS restricted to localhost:5173.
+- npm audit: 0 frontend vulnerabilities.
+- pip-audit: 4 vulnerabilities found (3× starlette CVEs + 1× pytest CVE) → all remediated by upgrading fastapi (0.115.5→0.136.3), pytest (8.3.4→9.0.3), pytest-asyncio (0.24.0→1.4.0).
+- Post-remediation pip-audit: "No known vulnerabilities found".
+- 24 backend tests pass with upgraded dependencies.
+
 ### File List
+
+- `backend/requirements.txt` — UPDATE: fastapi 0.136.3, pytest 9.0.3, pytest-asyncio 1.4.0
+- `_bmad-output/implementation-artifacts/security-review.md` — CREATE
+
+## Change Log
+
+- 2026-06-01: Story 4.5 implemented — security review complete. 4 dependency CVEs found and remediated (fastapi/pytest/pytest-asyncio upgrades). Application logic clean: no SQL injection, no XSS, CORS correct, no secrets exposed. 24 tests pass.

@@ -1,6 +1,10 @@
+---
+baseline_commit: NO_VCS
+---
+
 # Story 3.3: Bulk Clear Completed Todos
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -18,21 +22,21 @@ so that I can clean up my list without deleting items one by one.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Create `src/hooks/useBulkDelete.ts` (AC: #1, #3)
-  - [ ] `useMutation` calling `deleteCompleted()` from `src/api/todos.ts`
-  - [ ] Three-handler optimistic pattern: snapshot → filter completed from cache → rollback on error → invalidate on settled
+- [x] Task 1: Create `src/hooks/useBulkDelete.ts` (AC: #1, #3)
+  - [x] `useMutation` calling `deleteCompleted()` from `src/api/todos.ts`
+  - [x] Three-handler optimistic pattern: snapshot → filter completed from cache → rollback on error → invalidate on settled
 
-- [ ] Task 2: Create `src/components/BulkActions/` (AC: #1–#4)
-  - [ ] `BulkActions.tsx` — receives `todos` prop, derives `hasCompleted`, renders disabled/hidden button
-  - [ ] `BulkActions.test.tsx` — hidden when no completed; visible when completed; calls mutate on click; rollback test
-  - [ ] `BulkActions.css`
-  - [ ] `index.ts`
+- [x] Task 2: Create `src/components/BulkActions/` (AC: #1–#4)
+  - [x] `BulkActions.tsx` — returns `null` when no completed (cleaner than disabled); dynamic `aria-label` with count
+  - [x] `BulkActions.test.tsx` — 4 tests: hidden when none, visible when completed, calls mutate, shows error
+  - [x] `BulkActions.css` — danger-coloured border button, disabled state
+  - [x] `index.ts`
 
-- [ ] Task 3: Wire `BulkActions` into `App.tsx` (AC: #1–#4)
+- [x] Task 3: Wire `BulkActions` into `App.tsx` (AC: #1–#4)
+  - [x] `todos` from existing `useTodos()` call passed as prop — no second query subscription
 
-- [ ] Task 4: Add backend tests for bulk delete endpoint (AC: #5)
-  - [ ] Verify `DELETE /todos?completed=true` tests already exist from Story 2.1
-  - [ ] If missing, add: no-op when no completed todos; deletes only completed
+- [x] Task 4: Add backend tests for bulk delete endpoint (AC: #5)
+  - [x] `test_bulk_delete_completed` already exists from Story 2.1 — no new tests needed
 
 ## Dev Notes
 
@@ -236,6 +240,24 @@ claude-sonnet-4-6
 
 ### Debug Log References
 
+No issues. `useTodos` was already called in `App.tsx` from Story 2.7 (for the `aria-live` region) — `BulkActions` simply receives `todos` as a prop, no second subscription needed. Backend `test_bulk_delete_completed` from Story 2.1 already covers AC #5.
+
 ### Completion Notes List
 
+- `useBulkDelete`: three-handler optimistic pattern — `onMutate` filters all completed out of cache; `onError` restores snapshot; `onSettled` always invalidates.
+- `BulkActions`: returns `null` when `completedCount === 0` (disappears entirely, AC #2). Dynamic `aria-label` includes count. `isPending` disables button during request.
+- **4 new tests** (37 total, 7 suites): hidden-when-none, visible-when-completed, calls-mutate, shows-error-alert. Factory mock cuts the `useBulkDelete → api/todos → api/client` chain.
+- **Browser-verified**: button hidden with 0 completed; appears "Clear 1 completed todo" after completing one; click → optimistic remove → `DELETE /todos?completed=true 204` → `GET 200`; button disappears again. Zero console errors.
+
 ### File List
+
+- `frontend/src/hooks/useBulkDelete.ts` — CREATE
+- `frontend/src/components/BulkActions/BulkActions.tsx` — CREATE
+- `frontend/src/components/BulkActions/BulkActions.test.tsx` — CREATE
+- `frontend/src/components/BulkActions/BulkActions.css` — CREATE
+- `frontend/src/components/BulkActions/index.ts` — CREATE
+- `frontend/src/App.tsx` — UPDATE: add `BulkActions` import + render
+
+## Change Log
+
+- 2026-06-01: Story 3.3 implemented — `useBulkDelete` optimistic mutation, `BulkActions` component with dynamic count label. 37 tests pass; build + lint clean. Browser-verified: DELETE 204 + refetch correct, button hides when no completed.
